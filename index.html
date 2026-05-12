@@ -1734,7 +1734,7 @@
               }
             }
 
-            var totalConDomicilio = total + deliverySurcharge;
+            var totalConDomicilio = total + deliverySurcharge; // reservado junto a mapas de recargo; no se muestra monto de domicilio en UI
 
             var volLabel = volumeM3 < VOL_MIN_M3
               ? "Volumen (mín. facturable 0,0077 m³)"
@@ -1765,9 +1765,7 @@
                 '  <div>' +
                 '    <div class="result-label">Entrega a domicilio</div>' +
                 '    <div class="result-value">' +
-                (hasUnknownDelivery
-                  ? "Consultar con asesor"
-                  : "$ " + formatNumber(deliverySurcharge, 2) + " extra") +
+                "El cargo adicional depende de la empresa de envíos." +
                 "</div>" +
                 "  </div>";
             }
@@ -1783,13 +1781,6 @@
               formatNumber(densidadMostrada, 0) +
               " kg/m³</span>";
 
-            if (calcTipoEntrega === "entrega_domicilio" && !hasUnknownDelivery) {
-              html +=
-                '  <span class="badge">Total con domicilio: $ ' +
-                formatNumber(totalConDomicilio, 2) +
-                "</span>";
-            }
-
             html += "</div>";
 
             var notaBase =
@@ -1799,15 +1790,8 @@
               "Este cálculo es solo referencial. El monto final se confirma una vez recibida y verificada la carga en nuestro almacén.";
 
             if (calcTipoEntrega === "entrega_domicilio") {
-              if (hasUnknownDelivery) {
-                notaBase +=
-                  " Para esta ciudad no tenemos tarifa automática de entrega a domicilio. Por favor contáctanos para confirmar el costo de despacho.";
-              } else if (deliverySurcharge > 0) {
-                notaBase +=
-                  " Se incluyó el recargo de entrega a domicilio para " +
-                  (deliveryLabel || "tu ciudad") +
-                  ".";
-              }
+              notaBase +=
+                " Para entrega a domicilio no mostramos aquí montos de despacho: el cargo adicional lo define la empresa de envíos; consulta con un asesor.";
             }
 
             html += '<p class="result-note">' + notaBase + "</p>";
@@ -1841,13 +1825,11 @@
             msg += "• Tarifa aplicable: $" + formatNumber(tarifa, 0) + "/m³\n";
             msg += "• Costo estimado base: $" + formatNumber(total, 2) + "\n";
             if (tipoEntrega === "entrega_domicilio") {
-              if (hasUnknownDelivery) {
-                msg += "• Entrega a domicilio: tarifa a confirmar según ciudad\n";
-              } else {
-                msg += "• Recargo entrega a domicilio: $" + formatNumber(deliverySurcharge || 0, 2) + "\n";
-                msg += "• Total estimado con domicilio: $" + formatNumber((total || 0) + (deliverySurcharge || 0), 2) + "\n";
-              }
+              msg += "• Entrega a domicilio: el cargo adicional depende de la empresa de envíos (consultar con asesor).\n";
             }
+          }
+          if (esEspecial && tipoEntrega === "entrega_domicilio") {
+            msg += "• Entrega a domicilio: el cargo adicional depende de la empresa de envíos (consultar con asesor).\n";
           }
           var tipo = tipoEntrega || "retira_almacen";
           msg += "• Entrega: " + (tipo === "entrega_domicilio" ? "A domicilio" : "Retira en Almacén Valencia") + "\n";
