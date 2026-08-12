@@ -42,7 +42,7 @@
   --bg-section-mid: #f3f5f7;
   --bg-card: #ffffff;
   --bg-card-tint: #f9fbff;
-  --bg-header: rgba(255, 255, 255, 0.95);
+  --bg-header: #f9f8ef(255, 255, 255, 0.95);
   --bg-glass: rgba(255, 255, 255, 0.9);
   --bg-glass-soft: rgba(255, 255, 255, 0.8);
   --bg-panel: rgba(255, 255, 255, 0.97);
@@ -53,11 +53,15 @@
   --bg-section-wash-b: #e8ecef;
 
   /* ===== Texto ===== */
-  --text: #1e293b;
+  --text: #666666;
   --text-soft: #64748b;
   --text-placeholder: rgba(148, 163, 184, 0.8);
   --text-on-brand: #ffffff;
   --text-on-brand-soft: rgba(255, 255, 255, 0.95);
+
+  /* Colores de "China → Venezuela" en el hero (sólidos) */
+  --route-china: #02534e;
+  --route-venezuela: #ff9a00;
 
   /* ===== Bordes ===== */
   --border-subtle: rgba(148, 163, 184, 0.35);
@@ -547,10 +551,20 @@ button {
 
 .accent {
   display: inline-block;
-  background: var(--gradient-brand-light);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+}
+
+/* Colores individuales de "China → Venezuela" en el H1 */
+.route-china {
+  color: var(--route-china);
+}
+
+.route-arrow {
+  color: var(--text);
+  margin: 0 0.15em;
+}
+
+.route-venezuela {
+  color: var(--route-venezuela);
 }
 
 .hero-route-flags {
