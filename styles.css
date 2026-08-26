@@ -59,8 +59,9 @@
   --text-on-brand: #ffffff;
   --text-on-brand-soft: rgba(255, 255, 255, 0.95);
 
-  /* Colores de "China → Venezuela" en el hero (sólidos) */
+  /* Colores de origen/destino en el hero (sólidos) */
   --route-china: #02534e;
+  --route-usa: #002868;
   --route-venezuela: #ff9a00;
 
   /* ===== Bordes ===== */
@@ -542,25 +543,33 @@ button {
   border: 1px solid var(--brand-border-mid);
 }
 
+.hero-content {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
 .hero-content h1 {
   font-size: clamp(2.25rem, 4vw, 3.1rem);
   line-height: 1.05;
   margin: 0 0 16px;
   letter-spacing: -0.03em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
 }
 
 .accent {
   display: inline-block;
 }
 
-/* Colores individuales de "China → Venezuela" en el H1 */
 .route-china {
   color: var(--route-china);
 }
 
-.route-arrow {
-  color: var(--text);
-  margin: 0 0.15em;
+.route-usa {
+  color: var(--route-usa);
 }
 
 .route-venezuela {
@@ -568,10 +577,57 @@ button {
 }
 
 .hero-route-flags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 100%;
+  font-size: 0.82em;
+  line-height: 1.15;
+}
+
+.hero-route-origins {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+  flex-shrink: 0;
+}
+
+.hero-route-origin,
+.hero-route-dest {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  vertical-align: middle;
+  gap: 0.28em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-route-origin .route-china,
+.hero-route-origin .route-usa {
+  min-width: 5.2ch;
+}
+
+.route-arrow {
+  width: 1.15em;
+  height: 0.38em;
+  margin: 0 0.08em;
+  flex-shrink: 0;
+  overflow: visible;
+  color: var(--text);
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-arrow--down {
+  transform: rotate(7deg);
+  transform-origin: left center;
+}
+
+.route-arrow--up {
+  transform: rotate(-7deg);
+  transform-origin: left center;
 }
 
 .hero-route-flags .hero-flag {
@@ -690,6 +746,8 @@ button {
 /* Hero form card (reemplaza imagen + resumen) */
 .hero-form-wrapper {
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-form-card {
@@ -1510,7 +1568,7 @@ button {
   align-items: center;
   gap: 8px;
   padding: 24px 40px;
-  background: var(--gradient-instagram);
+  background: var(--brand);
   color: var(--text-on-brand);
   border-radius: 20px;
   font-size: 0.95rem;
@@ -1520,7 +1578,7 @@ button {
 
 .instagram-link:hover {
   transform: scale(1.03);
-  box-shadow: 0 12px 32px var(--instagram-shadow);
+  box-shadow: 0 12px 32px rgba(2, 83, 78, 0.35);
 }
 
 .instagram-link svg {
