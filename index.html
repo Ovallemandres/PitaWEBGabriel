@@ -389,16 +389,20 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>0,0077 – 4,99</td>
-                    <td><strong>$ 650</strong> USD</td>
+                    <td>0,0077 – 2,99</td>
+                    <td><strong>$ 710</strong> USD</td>
+                  </tr>
+                  <tr>
+                    <td>3,00 – 4,99</td>
+                    <td><strong>$ 690</strong> USD</td>
                   </tr>
                   <tr>
                     <td>5,00 – 9,99</td>
-                    <td><strong>$ 625</strong> USD</td>
+                    <td><strong>$ 670</strong> USD</td>
                   </tr>
                   <tr>
                     <td>10,00 o más</td>
-                    <td><strong>$ 600</strong> USD</td>
+                    <td><strong>$ 650</strong> USD</td>
                   </tr>
                 </tbody>
               </table>
@@ -1646,14 +1650,17 @@
             var tarifa;
             var rangoTexto;
 
-            if (volumenFacturable < 5) {
-              tarifa = 650;
-              rangoTexto = "0,0077 m³ a 4,99 m³";
+            if (volumenFacturable < 3) {
+              tarifa = 710;
+              rangoTexto = "0,0077 m³ a 2,99 m³";
+            } else if (volumenFacturable < 5) {
+              tarifa = 690;
+              rangoTexto = "3,00 m³ a 4,99 m³";
             } else if (volumenFacturable < 10) {
-              tarifa = 625;
+              tarifa = 670;
               rangoTexto = "5,00 m³ a 9,99 m³";
             } else {
-              tarifa = 600;
+              tarifa = 650;
               rangoTexto = "10,00 m³ o más";
             }
 
