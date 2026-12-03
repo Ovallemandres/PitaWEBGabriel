@@ -1,4 +1,4 @@
-/* Estados y ciudades de Venezuela - Pita Logística */
+/* Estados y ciudades de Venezuela - Plexus Logística Internacional */
 var VENEZUELA_ESTADOS_CIUDADES = {
   "Amazonas": ["Puerto Ayacucho", "San Fernando de Atabapo", "Maroa", "San Carlos de Río Negro"],
   "Anzoátegui": ["Barcelona", "Puerto La Cruz", "Lechería", "Guanta", "El Tigre", "Cantaura", "Anaco", "Pariaguán", "Clarines", "Píritu"],
